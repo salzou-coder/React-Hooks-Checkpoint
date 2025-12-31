@@ -4,6 +4,7 @@ const AddMovie = ({ onAddMovie }) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [posterURL, setPosterURL] = useState("");
+  const [trailerLink, setTrailerLink] = useState("");
   const [rating, setRating] = useState(3);
   const [showForm, setShowForm] = useState(false);
 
@@ -21,6 +22,8 @@ const AddMovie = ({ onAddMovie }) => {
       description: description.trim(),
       posterURL: posterURL.trim(),
       rating: Number(rating),
+      fullDescription: description.trim(),
+      trailerLink: trailerLink.trim(),
     };
 
     onAddMovie(newMovie);
@@ -28,6 +31,7 @@ const AddMovie = ({ onAddMovie }) => {
     setTitle("");
     setDescription("");
     setPosterURL("");
+    setTrailerLink("");
     setRating(3);
     setShowForm(false);
 
@@ -90,6 +94,23 @@ const AddMovie = ({ onAddMovie }) => {
                 />
               </div>
             )}
+          </div>
+
+          {/* Champ Trailer YouTube */}
+          <div className="form-group">
+            <label htmlFor="trailerLink">
+              Lien Trailer YouTube (optionnel)
+            </label>
+            <input
+              id="trailerLink"
+              type="url"
+              placeholder="https://www.youtube.com/embed/VIDEO_ID"
+              value={trailerLink}
+              onChange={(e) => setTrailerLink(e.target.value)}
+            />
+            <small style={{ color: "#999", fontSize: "0.85rem" }}>
+              Format: https://www.youtube.com/embed/VIDEO_ID
+            </small>
           </div>
 
           <div className="form-group">
